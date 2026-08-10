@@ -1,0 +1,27 @@
+sources:
+  - id: example-crm
+    system: Replace me
+    source_type: crm
+    authority_for:
+      - account_identity
+    not_authoritative_for:
+      - billing_status
+    owner: replace-me
+    visibility: restricted
+    source_uri: replace-me
+    observed_at: 2026-08-10
+    freshness_expectation: daily
+    status: active
+
+  - id: example-analytics
+    system: Replace me
+    source_type: analytics
+    authority_for:
+      - product_usage
+    owner: replace-me
+    visibility: internal
+    source_uri: replace-me
+    observed_at: 2026-08-10
+    freshness_expectation: daily
+    status: active
+

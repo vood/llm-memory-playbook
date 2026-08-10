@@ -1,0 +1,44 @@
+sources:
+  - id: hvac-crm
+    system: Fictional CRM
+    authority_for:
+      - account_identity
+      - primary_contact
+    owner: sales-ops
+    visibility: restricted
+    observed_at: 2026-08-10
+    freshness_expectation: daily
+
+  - id: field-service-jobs
+    system: ServiceTitan
+    authority_for:
+      - technician_visit_status
+      - assigned_technician
+      - scheduled_window
+    owner: operations
+    visibility: restricted
+    observed_at: 2026-08-10
+    freshness_expectation: live
+
+  - id: ops-exceptions
+    system: Google Sheets
+    authority_for:
+      - equipment_exception
+      - manual_dispatch_note
+    not_authoritative_for:
+      - technician_visit_status
+    owner: operations
+    visibility: internal
+    observed_at: 2026-08-10
+    freshness_expectation: same_day
+
+  - id: hvac-analytics
+    system: ClickHouse
+    authority_for:
+      - historical_conversion_rate
+      - cycle_time
+    owner: analytics
+    visibility: internal
+    observed_at: 2026-08-10
+    freshness_expectation: daily
+

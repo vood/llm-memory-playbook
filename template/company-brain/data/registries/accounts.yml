@@ -1,0 +1,13 @@
+accounts:
+  - id: acct-example
+    canonical_name: Example Account
+    aliases:
+      - Example Co
+      - Example Company
+    source_ids:
+      crm: replace-me
+      billing: replace-me
+    owner: replace-me
+    visibility: internal
+    last_verified: 2026-08-10
+

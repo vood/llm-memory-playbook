@@ -1,0 +1,7 @@
+title: LLM Memory Playbook
+description: A filesystem-first guide for durable, source-backed agent context.
+theme: jekyll-theme-cayman
+show_downloads: true
+github:
+  repository_url: https://github.com/vood/llm-memory-playbook
+

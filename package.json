@@ -1,0 +1,10 @@
+{
+  "name": "llm-memory-playbook",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate-publication.mjs"
+  }
+}
+
