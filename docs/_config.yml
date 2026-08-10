@@ -1,7 +1,6 @@
-title: LLM Memory Playbook
-description: A filesystem-first guide for durable, source-backed agent context.
+title: Models, Memory, and the AI Brain
+description: A bilingual guide to model selection, LLM memory, and durable agent knowledge.
 theme: jekyll-theme-cayman
 show_downloads: true
 github:
   repository_url: https://github.com/vood/llm-memory-playbook
-

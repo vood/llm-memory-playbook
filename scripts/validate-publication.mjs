@@ -56,11 +56,20 @@ for (const file of textFiles) {
 
 const required = [
   "README.md",
-  "docs/index.md",
+  "README.ru.md",
+  "docs/index.html",
+  "docs/guide-index.md",
+  "docs/ru/guide-index.md",
   "docs/references.md",
   "deck/llm-memory-playbook.pptx",
   "deck/llm-memory-playbook.pdf",
   "deck/montage.png",
+  "deck/models-memory-brain.pptx",
+  "deck/models-memory-brain.pdf",
+  "deck/montage-overview-en.png",
+  "deck/models-memory-brain-ru.pptx",
+  "deck/models-memory-brain-ru.pdf",
+  "deck/montage-overview-ru.png",
   "template/company-brain/AGENTS.md",
   "examples/fictitious-hvac-company/README.md",
 ];

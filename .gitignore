@@ -1,8 +1,8 @@
 .build/
+*.inspect.ndjson
 .DS_Store
 private/
 *.env
 .env.*
 secrets.*
 raw-exports/
-

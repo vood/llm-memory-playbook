@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="An interactive map for choosing models, understanding LLM memory, and building an AI Brain.">
+    <title>Models, Memory, and the AI Brain</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23171714'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='monospace' font-size='20' font-weight='700' fill='%23fffdf7'%3EMMB%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="assets/board.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="../" aria-label="Project repository">
+        <span class="brand-mark" aria-hidden="true">M/M/B</span>
+        <span>
+          <strong data-copy="brandTitle">AI FIELD GUIDE</strong>
+          <small data-copy="brandSub">interactive board 01</small>
+        </span>
+      </a>
+
+      <nav class="topic-nav" aria-label="Board topics">
+        <button type="button" data-jump="models"><span>01</span><b data-copy="navModels">Models</b></button>
+        <button type="button" data-jump="memory"><span>02</span><b data-copy="navMemory">Memory</b></button>
+        <button type="button" data-jump="brain"><span>03</span><b data-copy="navBrain">AI Brain</b></button>
+      </nav>
+
+      <div class="top-actions">
+        <label class="search-control">
+          <span class="sr-only" data-copy="searchLabel">Search the board</span>
+          <input id="board-search" type="search" autocomplete="off" placeholder="Find a concept" data-placeholder="searchPlaceholder">
+          <kbd>/</kbd>
+        </label>
+        <button id="list-toggle" class="square-button" type="button" aria-pressed="false" data-tooltip="List view">LIST</button>
+        <div class="language-switch" aria-label="Language">
+          <button type="button" data-language="en" aria-pressed="true">EN</button>
+          <button type="button" data-language="ru" aria-pressed="false">RU</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="board-shell">
+      <section id="board-viewport" aria-label="Interactive knowledge board" tabindex="0">
+        <div id="board-world" aria-live="off">
+          <svg id="connectors" viewBox="0 0 3800 2100" aria-hidden="true">
+            <defs>
+              <marker id="arrow-model" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+                <path d="M0,0 L10,5 L0,10 z"></path>
+              </marker>
+              <marker id="arrow-memory" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+                <path d="M0,0 L10,5 L0,10 z"></path>
+              </marker>
+              <marker id="arrow-brain" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+                <path d="M0,0 L10,5 L0,10 z"></path>
+              </marker>
+            </defs>
+            <g id="connector-paths"></g>
+          </svg>
+
+          <section class="zone zone-models" data-zone="models" aria-labelledby="zone-models-title">
+            <p class="zone-index">01</p>
+            <h1 id="zone-models-title" data-copy="zoneModelsTitle">Choose a model</h1>
+            <p data-copy="zoneModelsSub">Compare signals. Decide on work you can score.</p>
+          </section>
+          <section class="zone zone-memory" data-zone="memory" aria-labelledby="zone-memory-title">
+            <p class="zone-index">02</p>
+            <h2 id="zone-memory-title" data-copy="zoneMemoryTitle">Know what LLMs remember</h2>
+            <p data-copy="zoneMemorySub">A long context window is still temporary working context.</p>
+          </section>
+          <section class="zone zone-brain" data-zone="brain" aria-labelledby="zone-brain-title">
+            <p class="zone-index">03</p>
+            <h2 id="zone-brain-title" data-copy="zoneBrainTitle">Build an AI Brain</h2>
+            <p data-copy="zoneBrainSub">Keep durable knowledge outside replaceable models and agents.</p>
+          </section>
+
+          <div id="nodes-layer"></div>
+        </div>
+
+        <div class="board-hint" id="board-hint">
+          <span class="mouse-glyph" aria-hidden="true"></span>
+          <span data-copy="boardHint">Drag the empty board to move. Scroll to zoom. Click any note.</span>
+          <button type="button" aria-label="Dismiss hint">x</button>
+        </div>
+
+        <div class="zoom-controls" aria-label="Board zoom controls">
+          <button id="zoom-out" type="button" aria-label="Zoom out">-</button>
+          <output id="zoom-value" aria-live="polite">65%</output>
+          <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+          <button id="zoom-reset" type="button" data-copy="resetView">RESET</button>
+        </div>
+
+        <div class="minimap" aria-hidden="true">
+          <span class="mini-zone mini-models"></span>
+          <span class="mini-zone mini-memory"></span>
+          <span class="mini-zone mini-brain"></span>
+          <span id="mini-viewport"></span>
+        </div>
+      </section>
+
+      <aside id="detail-drawer" aria-hidden="true" aria-labelledby="drawer-title">
+        <button id="drawer-close" type="button" aria-label="Close details">CLOSE</button>
+        <p id="drawer-kicker"></p>
+        <h2 id="drawer-title"></h2>
+        <p id="drawer-summary"></p>
+        <div id="drawer-body"></div>
+        <a id="drawer-link" href="guide-index.html"><span data-copy="openGuide">Open the practical guide</span><b aria-hidden="true">-></b></a>
+      </aside>
+
+      <section id="list-view" aria-hidden="true" aria-labelledby="list-title">
+        <div class="list-heading">
+          <div>
+            <p data-copy="listKicker">ACCESSIBLE INDEX</p>
+            <h2 id="list-title" data-copy="listTitle">All concepts on one page</h2>
+          </div>
+          <button id="list-close" type="button" data-copy="closeList">BACK TO BOARD</button>
+        </div>
+        <div id="list-content"></div>
+      </section>
+    </main>
+
+    <footer class="statusbar">
+      <span><i class="status-dot"></i><span data-copy="status">PUBLIC PLAYBOOK / AUG 2026</span></span>
+      <a href="guide-index.html" data-copy="textIndex">Text index</a>
+      <a href="https://github.com/vood/llm-memory-playbook" data-copy="sourceCode">Source on GitHub</a>
+    </footer>
+
+    <noscript>
+      <div class="noscript-message">
+        JavaScript is required for the board. Open the <a href="guide-index.html">text guide</a> instead.
+      </div>
+    </noscript>
+    <script src="assets/board.js" defer></script>
+  </body>
+</html>

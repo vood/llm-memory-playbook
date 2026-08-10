@@ -1,83 +1,66 @@
-# LLM Memory Playbook
+# Models, Memory, and the AI Brain
 
-A filesystem-first guide for giving AI agents durable, source-backed company context.
+[Open the interactive board](https://vood.github.io/llm-memory-playbook/) | [Русская версия](README.ru.md)
 
-An agent can read every document you give it and still miss the line that matters. Long inputs, distractors, stale facts, and contradictions all reduce retrieval quality. Once an agent can act, a fuzzy answer can become a bad update, an incorrect handoff, or a purchase made on old information.
+The source Excalidraw contains three topics:
 
-This playbook turns a working Excalidraw board into a public system you can test. The core idea is simple. Keep company knowledge outside the model, record where truth lives, retrieve only the context needed for the task, and define proof of completion before the agent acts.
+1. How to choose a model using several evidence sources, including OpenRouter.
+2. How much an LLM remembers, and why long context still loses important facts.
+3. Why and how to build an AI Brain around replaceable models and agents.
 
-![Presentation overview](deck/montage.png)
+The public site turns those topics into a Miro-like knowledge map. Pan and zoom the canvas, search in English or Russian, click any note for an explanation, or switch to the accessible text index.
 
-[Read the public guide](https://vood.github.io/llm-memory-playbook/).
+![Overview of the English presentation](deck/montage-overview-en.png)
 
-## What the Brain contains
+## 1. Choose a model
 
-The Brain is a small, inspectable map of:
+There is no universal best model. Quality, cost, latency, availability, privacy, modality support, and tool reliability create different tradeoffs. Public rankings help build a shortlist; a task-specific evaluation makes the decision.
 
-- authoritative source systems;
-- stable entity IDs and aliases;
-- decisions, owners, dates, and reasons;
-- freshness rules and unresolved conflicts;
-- agent instructions and permission boundaries;
-- plans, goals, and observable done conditions.
+- [Model selection guide](docs/models/index.md)
+- [Compare OpenRouter, benchmarks, Arena, provider facts, and internal evaluations](docs/models/evidence-sources.md)
+- [Run a repeatable evaluation on your work](docs/models/evaluation-workflow.md)
 
-CRM, ERP, Drive, analytics, email, and project tools keep their own data. The Brain points to those systems and records how an agent should interpret them.
+## 2. Understand LLM memory
 
-## Five layers
+A context window is temporary working context, not durable company memory. Facts can technically fit and still be missed because of length, position, distractors, contradictions, or stale records.
 
-| Layer | What belongs there | Test question |
-| --- | --- | --- |
-| Evidence | Documents, exports, notes, tables, links | Can a person inspect the original source? |
-| Knowledge | Entities, aliases, summaries, metadata | Can the agent find the right item without reading everything? |
-| Decisions | Choices, owners, dates, reasons, superseded records | Can the agent explain why the current rule exists? |
-| Agents | Retrieval order, permissions, tools, answer contract | Does each agent have a bounded job? |
-| Tasks | Plan, goal, constraints, approvals, proof of completion | Can a reviewer tell whether the work is done? |
+- [Why agents lose the thread](docs/why-agents-forget.md)
+- [Context versus durable memory](docs/memory/context-vs-memory.md)
+- [Test memory failure modes](docs/memory/test-memory.md)
 
-## Start in ten minutes
+## 3. Build an AI Brain
+
+The Brain keeps durable knowledge outside the model. It maps authoritative sources, stable identities, decisions, permissions, retrieval rules, workflows, and tests. Models and agents can change without rebuilding that knowledge from scratch.
+
+- [Start with the architecture](docs/architecture.md)
+- [Agent, subagent, skill, tool, plugin, connector, and MCP](docs/brain/glossary.md)
+- [Where each component lives](docs/brain/component-map.md)
+- [Find and vet GitHub repositories](docs/brain/find-github-repositories.md)
+- [Find and vet Hugging Face models](docs/brain/find-hugging-face-models.md)
+- [Connect external services safely](docs/brain/connect-services.md)
+- [Build the first useful workflow](docs/build-in-30-minutes.md)
+
+## Presentations
+
+| Deck | PowerPoint | PDF | Preview |
+| --- | --- | --- | --- |
+| Complete three-topic overview | [PPTX](deck/models-memory-brain.pptx) | [PDF](deck/models-memory-brain.pdf) | [Montage](deck/montage-overview-en.png) |
+| Полный обзор на русском | [PPTX](deck/models-memory-brain-ru.pptx) | [PDF](deck/models-memory-brain-ru.pdf) | [Montage](deck/montage-overview-ru.png) |
+| Memory and AI Brain deep dive | [PPTX](deck/llm-memory-playbook.pptx) | [PDF](deck/llm-memory-playbook.pdf) | [Montage](deck/montage.png) |
+
+## Try the file-based Brain
 
 1. Copy [`template/company-brain`](template/company-brain) into a private repository.
-2. Pick one recurring workflow. Skip the rest for now.
+2. Choose one recurring workflow with a visible outcome.
 3. List three to five source systems in `data/source-manifest.yml`.
 4. Name the authoritative source for each claim type.
-5. Add one entity registry and one decision record.
-6. Run the tests in `tests/scenarios.md`.
+5. Add one entity registry, one decision record, and one done condition.
+6. Run the cases in `tests/scenarios.md`.
 
-The first useful version should fit in a folder that a teammate can inspect before lunch.
+The [`examples/fictitious-hvac-company`](examples/fictitious-hvac-company) folder shows a fictional reconciliation workflow across ServiceTitan, spreadsheet exceptions, CRM identity, and analytics.
 
-## Read the guide
+## Public repository warning
 
-- [Start here](docs/start-here.md)
-- [Why agents lose the thread](docs/why-agents-forget.md)
-- [Five-layer architecture](docs/architecture.md)
-- [Build the first version in 30 minutes](docs/build-in-30-minutes.md)
-- [Source authority and freshness](docs/source-authority.md)
-- [Agent operating contract](docs/agent-contract.md)
-- [Plans, goals, and done conditions](docs/plans-goals.md)
-- [Testing and maintenance](docs/test-and-maintain.md)
-- [Model selection](docs/model-selection.md)
-- [Research references](docs/references.md)
+All examples are fictional. Do not commit CRM exports, customer records, call notes, employee data, credentials, private links, or internal screenshots to a public Brain. Review the [publishing checklist](docs/publishing-safely.md) before changing repository visibility.
 
-## Presentation
-
-The editable PowerPoint deck lives at [`deck/llm-memory-playbook.pptx`](deck/llm-memory-playbook.pptx). A PDF copy and rendered slide images are included for quick review.
-
-## Example
-
-The [`examples/fictitious-hvac-company`](examples/fictitious-hvac-company) folder shows how a field-service company can reconcile ServiceTitan status, spreadsheet exception notes, CRM identity, and ClickHouse analytics without pretending every system agrees.
-
-## Six operating rules
-
-1. Keep the Brain small enough for a person to inspect.
-2. Store provenance with every material claim.
-3. Preserve conflicts until an owner resolves them.
-4. Separate durable knowledge from replaceable models and agents.
-5. Give every action a measurable completion condition.
-6. Review the architecture every three to six months.
-
-## Public repo warning
-
-This repository uses fictional examples. Do not commit CRM exports, customer records, call notes, employee data, credentials, private links, or internal screenshots to a public Brain. Read [the publishing checklist](docs/publishing-safely.md) before changing repository visibility.
-
-## Project status
-
-Version 1.0 is an educational playbook. It does not ship a hosted memory service or replace access control in source systems.
+This is an educational playbook, not a hosted memory service or a replacement for access controls in source systems.
